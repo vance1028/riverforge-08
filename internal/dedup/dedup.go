@@ -89,7 +89,7 @@ func Find(works []*model.Work, fields []string, crossEdition bool, keep map[stri
 				if keep[g[i].ID] != keep[g[j].ID] {
 					return keep[g[i].ID]
 				}
-				return model.EditionIndex(g[i].Edition) > model.EditionIndex(g[j].Edition)
+				return model.EditionIndex(g[i].Edition) < model.EditionIndex(g[j].Edition)
 			})
 			r.KeepIDs[g[0].ID] = true
 			for _, w := range g[1:] {
