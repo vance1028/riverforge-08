@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "root": "./archive",
+    "structure": "{edition}/{category}/{author}",
+    "naming_pattern": "{edition}_{category}_{author}_{seq}",
+    "allowed_formats": [".jpg", ".jpeg", ".png", ".gif", ".tif", ".tiff"],
+    "min_width": 2000,
+    "min_height": 1500,
+    "batch_size": 500,
+    "strict_resolution": true
+  },
+  "inputs": {
+    "image_root": "./data",
+    "artist_list": "./artists.csv",
+    "member_sheet": "./members.csv"
+  },
+  "output": {
+    "manifest": "./output/manifest.csv",
+    "exception_report": "./output/exceptions.csv",
+    "audit_log": "./output/audit.log"
+  },
+  "state": {
+    "checkpoint": "./output/state.json"
+  },
+  "dedup": {
+    "fields": ["edition", "category", "author", "title"],
+    "cross_edition": true
+  }
+}
